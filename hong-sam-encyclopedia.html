@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3e5">
+<title>홍삼 백과사전 · 효능 만화</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f3e5;
+  --ink: #202d25;
+  --muted: #49554a;
+  --green: #ccdcb1;
+  --red: #a73927;
+  --white: #fffcf3;
+  --line: 2px solid var(--ink);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.65 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  word-break: keep-all;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid #104fb3; outline-offset: 4px; }
+button { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+.wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 1; background: white; padding: 8px; }
+.skip:focus { top: 12px; }
+header { border-bottom: var(--line); }
+.masthead { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-size: 1.2rem; font-weight: 900; letter-spacing: -.06em; text-decoration: none; }
+.brand-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 7px; background: #f0c76c; border: var(--line); border-radius: 50%; vertical-align: middle; }
+nav { display: flex; gap: 22px; }
+nav a { font-size: .92rem; font-weight: 750; text-decoration: none; padding-block: 10px; }
+nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 34px; padding-block: 45px 54px; }
+.eyebrow { font-size: .89rem; font-weight: 850; letter-spacing: .06em; color: #3d5939; }
+h1 { font-size: clamp(3.15rem, 7.7vw, 6.5rem); line-height: 1.02; letter-spacing: -.09em; margin-block: 11px 20px; font-weight: 950; }
+h1 span { color: var(--red); }
+.intro { font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--muted); line-height: 1.75; }
+.intro strong { color: var(--ink); }
+.cta { display: inline-flex; align-items: center; gap: 18px; margin-top: 25px; padding: 9px 17px; min-height: 47px; border: var(--line); border-radius: 10px; background: #f2c972; box-shadow: 3px 3px var(--ink); text-decoration: none; font-weight: 850; }
+.cta:hover { background: #f7d990; }
+.hero-art { position: relative; min-width: 0; border: var(--line); border-radius: 26px; overflow: hidden; background: var(--green) radial-gradient(#8b9e77 1px, transparent 1px) 0 0 / 14px 14px; box-shadow: 5px 5px var(--ink); }
+canvas { display: block; width: 100%; height: auto; }
+.bubble { position: absolute; top: 9%; left: 6%; padding: 6px 12px; border: var(--line); border-radius: 12px; background: var(--white); font-size: clamp(.84rem, 2vw, 1.05rem); font-weight: 850; transform: rotate(-6deg); box-shadow: 2px 2px var(--ink); }
+.bubble::after { content: ""; position: absolute; bottom: -8px; left: 62%; width: 12px; height: 12px; border-right: var(--line); border-bottom: var(--line); background: inherit; transform: skewY(18deg) rotate(38deg); }
+section { scroll-margin-top: 18px; }
+.section { padding-block: 34px 46px; border-top: var(--line); }
+.section h2 { font-size: clamp(1.75rem, 4vw, 2.55rem); line-height: 1.2; letter-spacing: -.07em; margin-bottom: 20px; }
+.comic, .compare, .questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.comic { padding: 0; margin: 0; list-style: none; }
+.panel { overflow: hidden; background: var(--white); border: var(--line); border-radius: 15px; box-shadow: 3px 3px var(--ink); }
+.scene { position: relative; border-bottom: var(--line); background: var(--scene); }
+.step { position: absolute; top: 10px; left: 11px; z-index: 1; width: 32px; height: 32px; border: var(--line); border-radius: 50%; background: var(--white); display: grid; place-items: center; font-weight: 900; }
+.caption { padding: 12px 15px 15px; }
+.caption h3, .compare h3 { font-size: 1.2rem; letter-spacing: -.05em; }
+.caption p, .compare p { margin-top: 4px; color: var(--muted); }
+.compare article { padding: 14px 16px; border: var(--line); border-radius: 13px; background: var(--white); border-top: 7px solid var(--accent); }
+.extra { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin-top: 19px; padding: 13px 16px; border-radius: 13px; background: #e8ecd5; }
+.extra strong { display: block; letter-spacing: -.04em; }
+.extra span { font-size: 1.55rem; }
+.quiz { background: #eddfbf; border-block: var(--line); padding-block: 34px 42px; }
+.quiz h2 { margin-bottom: 6px; }
+.quiz .lead { margin-bottom: 17px; }
+.question { border: var(--line); border-radius: 14px; padding: 14px; background: var(--white); }
+.question h3 { font-size: 1.06rem; line-height: 1.45; }
+.answers { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+.answers button { color: var(--ink); border: var(--line); border-radius: 9px; padding: 5px 10px; min-width: 44px; min-height: 44px; background: #fffefa; cursor: pointer; font-weight: 750; }
+.answers button:hover { background: #f2e6c7; }
+.answers button[data-state="right"] { background: #d9ecc5; }
+.answers button[data-state="retry"] { background: #f7d6ca; }
+.feedback { font-size: .93rem; font-weight: 700; margin-top: 8px; min-height: 1.6em; }
+footer { padding-block: 23px 32px; color: var(--muted); font-size: .92rem; }
+footer h2 { font-size: 1rem; margin-bottom: 4px; color: var(--ink); }
+footer a { text-underline-offset: 3px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.hero-actions .cta { margin-top: 0; }
+.hero-actions .cta-secondary { background: var(--white); }
+.benefits { padding: 26px; background: #f1e4c6; border: var(--line); border-radius: 22px; box-shadow: 4px 4px var(--ink); }
+.benefits h2 { color: var(--red); }
+.benefits .benefit-intro { margin-top: -8px; margin-bottom: 18px; color: var(--muted); }
+.benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; padding: 0; margin: 0; list-style: none; }
+.benefit-card { border: var(--line); border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: 2px 2px var(--ink); }
+.benefit-scene { position: relative; display: grid; align-items: center; justify-items: start; min-height: 116px; padding: 12px 13px; border-bottom: var(--line); background: var(--card-color) radial-gradient(#26322930 1px, transparent 1px) 0 0 / 9px 9px; }
+.benefit-mascot { position: relative; display: grid; place-items: center; width: 53px; height: 53px; margin-left: 6px; border: var(--line); background: var(--mascot-color); border-radius: var(--mascot-shape, 48% 48% 45% 45%); box-shadow: 3px 3px var(--ink); transform: rotate(var(--tilt, -9deg)); }
+.benefit-mascot i { position: relative; width: 5px; height: 6px; margin: -5px 12px 0 0; border-radius: 50%; background: var(--ink); box-shadow: 12px 0 var(--ink); }
+.benefit-mascot i::after { content: ""; position: absolute; top: 8px; left: 5px; width: 7px; height: 5px; border-bottom: 2px solid var(--ink); border-radius: 50%; }
+.benefit-mascot.shield { --mascot-color: #94b970; --mascot-shape: 20% 20% 50% 50%; }
+.benefit-mascot.battery { --mascot-color: #f1bb52; --mascot-shape: 8px; width: 48px; }
+.benefit-mascot.battery::before { content: ""; position: absolute; width: 17px; height: 7px; top: -9px; border: var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; background: inherit; }
+.benefit-mascot.drop { --mascot-color: #e98e85; --mascot-shape: 60% 40% 64% 48%; --tilt: -12deg; }
+.benefit-mascot.brain { --mascot-color: #d9a8d7; --mascot-shape: 46% 50% 40% 43%; box-shadow: 3px 3px var(--ink), inset -6px 0 #c48dc2; }
+.benefit-mascot.leaf { --mascot-color: #85bd8e; --mascot-shape: 68% 4% 66% 34%; --tilt: -15deg; }
+.benefit-mascot.sun { --mascot-color: #f6c55f; --mascot-shape: 50%; outline: 2px dotted var(--red); outline-offset: 5px; }
+.benefit-speech { position: absolute; z-index: 1; right: 11px; bottom: 12px; max-width: 57%; padding: 4px 7px; border: var(--line); border-radius: 12px 12px 12px 4px; background: var(--white); font-size: .88rem; line-height: 1.3; font-weight: 850; text-align: center; transform: rotate(3deg); }
+.benefit-card h3 { margin: 10px 12px 0; font-size: 1.14rem; line-height: 1.4; }
+.benefit-card p { margin: 4px 12px 12px; color: var(--muted); }
+.benefit-note { margin-top: 16px; padding: 12px 14px; border-left: 4px solid var(--red); background: var(--white); border-radius: 6px; }
+.benefit-source { margin-top: 9px; color: var(--muted); font-size: .88rem; }
+.benefit-source a { text-underline-offset: 3px; }
+.questions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact-check { border-top: 0; }
+.fact-check h2 { margin-bottom: 8px; }
+.fact-check p { color: var(--muted); }
+.fact-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 12px 0 16px; padding: 0; list-style: none; }
+.fact-table { width: 100%; border: var(--line); border-spacing: 0; border-radius: 14px; background: var(--white); }
+.fact-table th, .fact-table td { padding: 10px 14px; text-align: left; vertical-align: top; }
+.fact-table thead th { background: #e8ecd5; border-bottom: var(--line); }
+.fact-table thead th:first-child { border-radius: 12px 0 0 0; }
+.fact-table thead th:last-child { border-radius: 0 12px 0 0; }
+.fact-table tbody + tbody tr:first-child th { border-top: var(--line); }
+.fact-table tbody th[colspan] { background: #f1e4c6; }
+.fact-table tbody td { border-top: 1px solid #ded8c7; }
+.fact-table tbody td:last-child, .fact-table thead th:last-child { width: 1%; text-align: right; white-space: nowrap; }
+.fact-evidence { display: block; margin-top: 3px; color: var(--muted); font-size: .9em; }
+.fact-evidence a { color: #36583a; text-underline-offset: 3px; }
+.fact-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: .86rem; font-weight: 800; white-space: nowrap; }
+.fact-status::before { content: ""; width: .65em; height: .65em; border-radius: 50%; background: var(--signal); }
+.fact-status.true { --signal: #23713b; color: #174823; background: #e6f4dc; }
+.fact-status.partial { --signal: #e6a719; color: #624300; background: #fff1ba; }
+.fact-status.false { --signal: #bd3035; color: #791f24; background: #fce3e0; }
+@media (max-width: 700px) {
+  .benefits { padding: 17px; }
+  .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 430px) {
+  .masthead { flex-wrap: wrap; padding-block: 9px 3px; row-gap: 0; }
+  .masthead nav { flex-basis: 100%; justify-content: space-between; }
+  .benefit-scene { min-height: 112px; align-items: start; }
+}
+@media (max-width: 340px) {
+  .benefit-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .wrap { width: min(100% - 32px, 520px); }
+  .masthead { min-height: 64px; }
+  .brand { font-size: 1rem; }
+  .brand-icon { width: 27px; height: 27px; margin-right: 4px; }
+  nav { flex-wrap: wrap; gap: 0 10px; }
+  nav a { font-size: .82rem; }
+  .fact-table th, .fact-table td { padding: 8px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; padding-block: 32px 38px; }
+  h1 { margin-block: 8px 12px; }
+  .intro br { display: none; }
+  .comic, .questions { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr; gap: 9px; }
+  .compare article { padding: 10px 12px; border-top: var(--line); border-left: 7px solid var(--accent); }
+  .section { padding-block: 28px 35px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .masthead nav, .cta, .skip { display: none; }
+  .benefit-card { break-inside: avoid; box-shadow: none; }
+  .hero { padding-block: 15px; }
+  .panel, .question, .compare article, .hero-art { break-inside: avoid; box-shadow: none; }
+  .fact-table tr { break-inside: avoid; }
+  body { background: white; }
+  * { print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header>
+  <div class="wrap masthead">
+    <a href="#main" class="brand"><span class="brand-icon" aria-hidden="true">✿</span>뿌리 탐험대</a>
+    <nav aria-label="목차">
+      <a href="#benefits">홍삼의 효능</a><a href="#making">만드는 법</a><a href="#compare">인삼 비교</a><a href="#quiz">퀴즈</a><a href="#fact-check">팩트체크</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">어린이 식물 백과</p>
+        <h1><span>홍삼</span> 백과사전</h1>
+        <p class="intro"><strong>홍삼은 인삼 뿌리를 쪄서 말린 것이에요.</strong><br> 인삼은 어떤 과정을 거쳐 붉은 갈색이 될까요?</p>
+        <div class="hero-actions"><a class="cta" href="#benefits">홍삼의 효능 보기 <span aria-hidden="true">↓</span></a><a class="cta cta-secondary" href="#making">만드는 법 보기</a></div>
+      </div>
+      <div class="hero-art">
+        <canvas width="1000" height="710" data-art="hero" role="img" aria-label="붉은 갈색 몸과 여러 갈래 뿌리를 가진 홍삼 캐릭터가 손을 흔들어요."></canvas>
+        <span class="bubble" aria-hidden="true">안녕, 나는 홍삼이야!</span>
+      </div>
+    </div>
+    <section id="benefits" class="section" aria-labelledby="benefits-title">
+      <div class="benefits">
+        <h2 id="benefits-title">홍삼의 효능</h2>
+        <p class="benefit-intro">정해진 기준에 맞는 홍삼 건강기능식품은 우리 몸에 어떤 도움을 줄 수 있을까요? 만화 속 여섯 장면을 살펴봐요.</p>
+        <ul class="benefit-grid" role="list">
+          <li class="benefit-card" style="--card-color:#dce9bb">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot shield"><i></i></span><span class="benefit-speech">몸을 지켜요!</span></div>
+            <h3>면역력</h3><p>세균이나 바이러스 같은 것에 맞서는 우리 몸의 힘이에요.</p>
+          </li>
+          <li class="benefit-card" style="--card-color:#f7dc9f">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot battery"><i></i></span><span class="benefit-speech">덜 지치도록!</span></div>
+            <h3>피로 개선</h3><p>몸이 지치고 힘이 없는 느낌을 줄이는 일이에요.</p>
+          </li>
+          <li class="benefit-card" style="--card-color:#f5c6b1">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot drop"><i></i></span><span class="benefit-speech">피가 흐르도록!</span></div>
+            <h3>혈액 흐름</h3><p>피 속의 작은 조각인 혈소판이 서로 뭉치는 것을 줄여 피가 흐르는 데 도움을 줄 수 있어요.</p>
+          </li>
+          <li class="benefit-card" style="--card-color:#e4d9f0">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot brain"><i></i></span><span class="benefit-speech">기억을 떠올려요!</span></div>
+            <h3>기억력</h3><p>전에 본 것, 들은 것, 배운 것을 떠올리는 힘이에요.</p>
+          </li>
+          <li class="benefit-card" style="--card-color:#d9e9e3">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot leaf"><i></i></span><span class="benefit-speech">세포를 지켜요!</span></div>
+            <h3>항산화</h3><p>우리 몸을 이루는 아주 작은 세포가 손상되는 것을 줄이는 데 도움을 주는 작용이에요.</p>
+          </li>
+          <li class="benefit-card" style="--card-color:#f8dec9">
+            <div class="benefit-scene" aria-hidden="true"><span class="benefit-mascot sun"><i></i></span><span class="benefit-speech">몸이 달라지는 때!</span></div>
+            <h3>갱년기 여성의 건강</h3><p>갱년기는 어른 여성의 몸이 달라지는 시기예요. 이 시기의 건강에 도움을 줄 수 있어요.</p>
+          </li>
+        </ul>
+        <p class="benefit-note"><strong>포장지를 함께 읽어 봐요.</strong> 보호자와 함께 ‘건강기능식품’ 표시와 ‘영양·기능정보’를 찾아봐요. 먹기 전에는 먹는 방법과 주의사항도 확인해요.</p>
+        <p class="benefit-source"><a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?ans_yn=N&amp;bbs_no=bbs987&amp;bbs_type_cd=01&amp;menu_grp=MENU_NEW01&amp;menu_no=2660&amp;ntctxt_no=1062817&amp;nticmatr_yn=N">자료 · 식품안전나라 홍삼 원료 기준</a> · <a href="https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/searchHomeHFDetail.do?prdlstReportLedgNo=2026021000129123">제품에 표시된 기능성 예시</a></p>
+      </div>
+    </section>
+    <section id="making" class="section" aria-labelledby="making-title">
+      <h2 id="making-title">인삼이 홍삼이 되기까지</h2>
+      <ol class="comic">
+        <li class="panel">
+          <div class="scene" style="--scene:#dce9bb">
+            <span class="step" aria-hidden="true">1</span>
+            <canvas width="640" height="320" data-art="harvest" aria-hidden="true"></canvas>
+          </div>
+          <div class="caption"><h3>밭에서 캐요</h3><p>땅속에서 캐낸 싱싱한 인삼 뿌리를 <strong>수삼</strong>이라고 불러요.</p></div>
+        </li>
+        <li class="panel">
+          <div class="scene" style="--scene:#f4d59f">
+            <span class="step" aria-hidden="true">2</span>
+            <canvas width="640" height="320" data-art="steam" aria-hidden="true"></canvas>
+          </div>
+          <div class="caption"><h3>뜨거운 김으로 쪄요</h3><p>물이 끓을 때 올라오는 뜨거운 김으로 인삼을 익혀요.</p></div>
+        </li>
+        <li class="panel">
+          <div class="scene" style="--scene:#f5c6b1">
+            <span class="step" aria-hidden="true">3</span>
+            <canvas width="640" height="320" data-art="dry" aria-hidden="true"></canvas>
+          </div>
+          <div class="caption"><h3>쪄낸 인삼을 말려요</h3><p>쪄서 말리면 물기가 줄고, 붉은 갈색을 띠는 <strong>홍삼</strong>이 돼요.</p></div>
+        </li>
+      </ol>
+    </section>
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <h2 id="compare-title">같은 인삼, 세 가지 이름</h2>
+      <div class="compare">
+        <article style="--accent:#a6bc75"><h3>수삼</h3><p>갓 캔 싱싱한 인삼이에요.</p></article>
+        <article style="--accent:#e3be72"><h3>백삼</h3><p>수삼을 찌는 과정 없이 말린 것이에요.</p></article>
+        <article style="--accent:#bb5a3d"><h3>홍삼</h3><p>수삼을 쪄서 말린 것이에요.</p></article>
+      </div>
+      <aside class="extra">
+        <span aria-hidden="true">✦</span>
+        <p><strong>우리 주변에서 찾아봐요</strong> 홍삼은 가루로 만들거나 양갱에 넣기도 해요.</p>
+      </aside>
+    </section>
+  </div>
+  <section id="quiz" class="section quiz" aria-labelledby="quiz-title">
+    <div class="wrap">
+      <h2 id="quiz-title">기억을 꺼내 보는 퀴즈</h2>
+      <p class="lead">정답이라고 생각하는 답을 눌러 봐요.</p>
+      <div class="questions">
+        <article class="question" data-correct="인삼 뿌리" data-explanation="인삼 뿌리를 쪄서 말리면 홍삼이 돼요." data-hint="만화 첫 장면에서 밭에서 캔 뿌리를 찾아봐요.">
+          <h3>1. 홍삼은 무엇으로 만들까요?</h3>
+          <div class="answers"><button type="button" aria-pressed="false">인삼 뿌리</button><button type="button" aria-pressed="false">당근</button></div>
+          <p class="feedback" role="status"></p>
+        </article>
+        <article class="question" data-correct="찌기부터" data-explanation="뜨거운 김으로 먼저 찌고, 그다음 말려요." data-hint="만화에서 찜통이 몇 번째로 나오는지 확인해 봐요.">
+          <h3>2. 찌기와 말리기 중 무엇을 먼저 할까요?</h3>
+          <div class="answers"><button type="button" aria-pressed="false">말리기부터</button><button type="button" aria-pressed="false">찌기부터</button></div>
+          <p class="feedback" role="status"></p>
+        </article>
+        <article class="question" data-correct="아니요" data-explanation="홍삼은 붉은 갈색을 띠어요." data-hint="첫 화면 홍삼 캐릭터의 몸 색깔을 떠올려 봐요.">
+          <h3>3. 홍삼은 보통 초록색일까요?</h3>
+          <div class="answers"><button type="button" aria-pressed="false">네</button><button type="button" aria-pressed="false">아니요</button></div>
+          <p class="feedback" role="status"></p>
+        </article>
+        <article class="question" data-correct="영양·기능정보" data-explanation="포장의 영양·기능정보에서 어떤 도움을 줄 수 있는지 읽을 수 있어요." data-hint="효능 코너에서 포장지 읽는 법을 찾아봐요.">
+          <h3>4. 홍삼 제품의 기능은 포장 어디에 적혀 있을까요?</h3>
+          <div class="answers"><button type="button" aria-pressed="false">제품 이름</button><button type="button" aria-pressed="false">영양·기능정보</button></div>
+          <p class="feedback" role="status"></p>
+        </article>
+      </div>
+      <noscript><p>퀴즈 정답은 인삼 뿌리, 찌기부터, 아니요, 영양·기능정보예요.</p></noscript>
+    </div>
+  </section>
+  <section id="fact-check" class="section fact-check wrap" aria-labelledby="fact-check-title">
+    <h2 id="fact-check-title">홍삼 팩트체크</h2>
+    <p>본문과 퀴즈에 나온 내용을 검증했어요. 같은 내용은 한 번씩 정리했고, 기능성은 해당 기준을 충족하는 홍삼 건강기능식품을 기준으로 확인했어요.</p>
+    <ul class="fact-legend" role="list" aria-label="판정 기준">
+      <li><span class="fact-status true">fact</span> 근거와 일치</li>
+      <li><span class="fact-status partial">부분 사실</span> 조건이나 설명이 빠짐</li>
+      <li><span class="fact-status false">거짓</span> 근거와 어긋남</li>
+    </ul>
+    <table class="fact-table" aria-labelledby="fact-check-title">
+      <thead>
+        <tr><th scope="col">확인한 내용과 근거</th><th scope="col">판정</th></tr>
+      </thead>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup">인삼의 종류와 홍삼 만드는 법</th></tr>
+        <tr>
+          <td><strong>밭에서 캔 싱싱한 인삼 뿌리를 수삼이라고 해요.</strong><span class="fact-evidence">수삼은 아직 말리지 않은 인삼이에요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼은 인삼 뿌리로 만들며, 먼저 쪄서 익힌 뒤 말려요.</strong><span class="fact-evidence">홍삼은 수삼을 쪄서 익힌 뒤 말려 정해진 색을 띠는 인삼이에요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>물이 끓을 때 나오는 수증기로 인삼을 익힐 수 있어요.</strong><span class="fact-evidence">뜨거운 수증기로 찌는 방법을 쓸 수 있어요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>쪄낸 인삼을 말리면 물기가 줄어요.</strong><span class="fact-evidence">건조하면 인삼에 남아 있는 물의 양이 줄어요. <a href="https://insamtong.kr/static/mfddist/1.do">인삼 가공 표준 공정</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼은 붉은 갈색을 띠어요.</strong><span class="fact-evidence">붉은 갈색은 대표적인 색이에요. 황색을 띤 갈색이나 짙은 갈색도 있어요. <a href="#fact-color">홍삼의 색</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>백삼은 수삼을 찌는 과정 없이 말린 것이에요.</strong><span class="fact-evidence">백삼은 수삼을 익히지 않고 말려요. ‘찌지 않는다’만으로는 물에 익혀 말리는 태극삼과 구별하기 어려워요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status partial">부분 사실</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼은 가루로 만들 수 있어요.</strong><span class="fact-evidence">식품안전나라에서 홍삼농축분말 제품을 확인할 수 있어요. <a href="https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/searchHomeHFDetail.do?prdlstReportLedgNo=2011021000002120">홍삼농축분말 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼은 양갱에 넣기도 해요.</strong><span class="fact-evidence">홍삼농축액을 넣어 만든 양갱 사례가 있어요. <a href="https://patents.google.com/patent/KR20030044371A/ko">공개특허의 제조 사례</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup">홍삼 건강기능식품과 포장 표시</th></tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 면역력 증진에 도움을 줄 수 있어요.</strong><span class="fact-evidence">면역력은 세균이나 바이러스 등에 맞서는 우리 몸의 방어 능력이에요. 제품에 표시된 기능성은 면역력 증진에 도움을 줄 수 있다는 뜻이에요. <a href="https://ods.od.nih.gov/factsheets/Immunefunction-HealthProfessional/">미국 국립보건원 면역 자료</a> · <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 몸이 지치는 느낌을 줄이는 데 도움을 줄 수 있어요.</strong><span class="fact-evidence">기준을 충족한 제품에는 피로 개선에 도움을 줄 수 있다고 표시할 수 있어요. <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 혈소판이 뭉치는 것을 줄여 혈액이 흐르는 데 도움을 줄 수 있어요.</strong><span class="fact-evidence">식품안전나라의 기능성 정보에서 혈소판 응집 억제를 통한 혈액 흐름 개선을 확인할 수 있어요. <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 기억력 개선에 도움을 줄 수 있어요.</strong><span class="fact-evidence">전에 보고 듣고 배운 것을 떠올리는 데 기억력이 쓰여요. 기준을 충족한 제품의 기능성에 기억력 개선이 포함돼요. <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 항산화에 도움을 줄 수 있어요.</strong><span class="fact-evidence">기준을 충족한 제품의 기능성에 항산화가 포함돼요. <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>항산화는 세포가 손상되는 것을 줄이는 데 도움을 줘요.</strong><span class="fact-evidence">여기서 말하는 손상은 세포가 산화 스트레스로 입는 손상이에요. <a href="https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know">미국 국립보건원 항산화 자료</a></span></td>
+          <td><span class="fact-status partial">부분 사실</span></td>
+        </tr>
+        <tr>
+          <td><strong>갱년기는 어른 여성의 몸이 달라지는 시기예요.</strong><span class="fact-evidence">폐경 전후로 호르몬과 월경에 변화가 생기는 시기라는 설명을 더하면 정확해요. <a href="https://www.nia.nih.gov/health/menopause/what-menopause">미국 국립노화연구소 갱년기 자료</a></span></td>
+          <td><span class="fact-status partial">부분 사실</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품은 갱년기 여성의 건강에 도움을 줄 수 있어요.</strong><span class="fact-evidence">갱년기 여성의 건강에 관한 기능성은 해당 기준을 충족한 제품에서 확인할 수 있어요. <a href="#fact-function">식품안전나라 기능성 정보</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>건강기능식품 포장에서 ‘건강기능식품’ 문구나 마크를 확인할 수 있어요.</strong><span class="fact-evidence">식품안전나라는 제품 앞면에서 문구나 마크를 확인하도록 안내해요. <a href="#fact-label">식품안전나라 표시 안내</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>‘영양·기능정보’에 어떤 도움을 줄 수 있는지 적혀 있어요.</strong><span class="fact-evidence">홍삼 건강기능식품 포장의 영양·기능정보에 해당 제품의 기능성이 표시돼요. <a href="#fact-label">식품안전나라 표시 안내</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+        <tr>
+          <td><strong>포장에서 먹는 방법과 주의사항을 확인할 수 있어요.</strong><span class="fact-evidence">건강기능식품의 표시 사항에는 섭취량, 섭취 방법과 주의사항이 포함돼요. <a href="#fact-label">식품안전나라 표시 안내</a></span></td>
+          <td><span class="fact-status true">fact</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup">퀴즈에 나온 오답</th></tr>
+        <tr>
+          <td><strong>홍삼은 당근으로 만들어요.</strong><span class="fact-evidence">홍삼의 원료는 인삼 뿌리예요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status false">거짓</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼을 만들 때 인삼을 먼저 말려요.</strong><span class="fact-evidence">수삼을 먼저 쪄서 익힌 뒤 말려요. <a href="#fact-ginseng">인삼의 종류</a></span></td>
+          <td><span class="fact-status false">거짓</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼은 보통 초록색이에요.</strong><span class="fact-evidence">홍삼 뿌리는 붉은 갈색 등 갈색 계열이에요. <a href="#fact-color">홍삼의 색</a></span></td>
+          <td><span class="fact-status false">거짓</span></td>
+        </tr>
+        <tr>
+          <td><strong>홍삼 건강기능식품의 기능성은 포장의 제품 이름에 적혀 있어요.</strong><span class="fact-evidence">기능성을 확인하는 항목은 ‘영양·기능정보’예요. <a href="#fact-label">식품안전나라 표시 안내</a></span></td>
+          <td><span class="fact-status false">거짓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer class="wrap">
+  <h2>읽어 본 자료</h2>
+  <a id="fact-ginseng" href="https://www.naqs.go.kr/hp/contents/contents.do?menuId=MN30563">국립농산물품질관리원 · 인삼의 종류</a><br>
+  <a id="fact-color" href="https://www.mafra.go.kr/bbs/home/792/566502/download.do#page=4">농림축산식품부 · 홍삼의 색과 특징</a><br>
+  <a id="fact-function" href="https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/searchHomeHFDetail.do?prdlstReportLedgNo=2026021000129123">식품안전나라 · 홍삼 제품의 기능성 예시</a><br>
+  <a href="https://www.rda.go.kr/board/board.do?dataNo=100000759846&amp;mode=view&amp;prgId=day_farmprmninfoEntry">농촌진흥청 · 인삼을 가루로 만드는 방법</a><br>
+  <a href="https://rda.go.kr/board/board.do?boardId=farmprmninfo&amp;dataNo=100000812215&amp;mode=updateCnt&amp;prgId=day_farmprmninfoEntry">농촌진흥청 · 인삼 활용 요리</a><br>
+  <a id="fact-label" href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&amp;menu_no=3120&amp;ntctxt_no=22277">식품안전나라 · 건강기능식품 표시와 섭취 안내</a>
+</footer>
+<script>
+"use strict";
+
+function illustrate(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const ink = "#263229";
+  ctx.scale(2, 2);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  function shape(path, fill, lineWidth = 3) {
+    const outline = new Path2D(path);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill(outline);
+    }
+    if (lineWidth) {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke(outline);
+    }
+  }
+
+  function oval(x, y, rx, ry, fill, lineWidth = 0) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (lineWidth) {
+      ctx.lineWidth = lineWidth;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+  }
+
+  function star(x, y, size, fill) {
+    shape(
+      `M ${x} ${y-size} Q ${x+2} ${y-2} ${x+size} ${y} Q ${x+2} ${y+2} ${x} ${y+size} Q ${x-2} ${y+2} ${x-size} ${y} Q ${x-2} ${y-2} ${x} ${y-size} Z`,
+      fill, 1.7
+    );
+  }
+
+  function root(x, y, scale, color, shade, leaves, waving = false) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    if (leaves) {
+      shape("M 0 -24 Q 0 -48 0 -60 M 0 -45 Q -12 -52 -18 -56 M 0 -44 Q 16 -53 23 -59", null, 2.5);
+      shape("M -1 -51 Q -22 -69 -29 -56 Q -20 -43 -1 -51 Z M 2 -54 Q 7 -73 26 -69 Q 33 -55 2 -54 Z M 0 -57 Q -13 -74 -1 -83 Q 14 -74 0 -57 Z", "#88aa69", 2.5);
+    }
+
+    if (waving) {
+      shape("M -25 11 Q -48 22 -57 3 M 26 14 Q 53 15 62 -11", null, 4);
+      oval(-57, 3, 6, 6, color, 2.5);
+      oval(62, -11, 7, 7, color, 2.5);
+      shape("M 69 -25 L 74 -32 M 76 -18 L 84 -20", null, 2.6);
+    }
+
+    shape("M -8 -29 Q -15 -39 -7 -43 Q 1 -47 9 -39 L 10 -30 C 34 -29 41 -8 35 15 C 32 28 26 38 30 47 Q 33 57 42 65 Q 37 70 30 65 Q 19 58 15 43 Q 12 38 9 43 Q 4 55 9 67 Q 13 75 10 78 Q 3 79 -3 71 Q -10 62 -9 47 Q -10 42 -15 46 Q -21 60 -36 65 Q -43 65 -40 60 Q -29 52 -27 42 Q -25 34 -30 25 C -45 1 -41 -22 -17 -28 Z", color, 3);
+    shape("M 14 -27 Q 39 -20 33 10 Q 30 29 21 37 Q 17 33 20 21 Q 29 -6 14 -27 Z M -28 32 Q -19 39 -32 56 Q -28 48 -28 32 Z", shade, 0);
+    shape("M -19 -14 Q -12 -20 -4 -20 M -19 24 Q -16 27 -12 27 M 12 30 Q 16 29 18 25", null, 1.6);
+    shape("M -37 62 Q -47 72 -54 70 M 33 64 Q 47 76 48 72 M 5 75 Q 1 84 5 88", null, 1.6);
+    oval(-16, 9, 6, 3.3, "#ee9b82");
+    oval(16, 9, 6, 3.3, "#ee9b82");
+    oval(-9, 1, 2.2, 3.2, ink);
+    oval(9, 1, 2.2, 3.2, ink);
+    shape("M -4 8 Q 0 14 5 8", null, 2);
+    ctx.restore();
+  }
+
+  const illustrations = {
+    hero() {
+      oval(254, 177, 140, 138, "#e7e9b8", 2.7);
+      oval(254, 296, 120, 18, "#a9be8a");
+      shape("M 42 273 Q 56 253 74 262 Q 55 269 45 282 M 426 285 Q 433 269 453 263 Q 448 279 426 285", "#78a76e", 2.1);
+      shape("M 427 284 Q 432 293 445 300 M 88 289 L 96 297 M 106 285 L 111 293", null, 2);
+      root(255, 160, 1.76, "#c66a45", "#aa4e34", false, true);
+      star(125, 184, 14, "#fff3b4");
+      star(393, 83, 14, "#fff3b4");
+      star(389, 223, 9, "#fff3b4");
+      oval(103, 209, 3, 3, ink);
+      oval(415, 202, 3, 3, ink);
+    },
+    harvest() {
+      shape("M -2 126 Q 79 100 160 124 T 322 120 V 163 H -2 Z", "#ae7955");
+      oval(162, 130, 54, 8, "#8f6145");
+      shape("M 63 139 L 70 143 M 78 133 L 86 135 M 258 141 L 272 137 M 246 127 L 253 125", null, 2);
+      root(160, 78, .77, "#f0d9a3", "#d7af72", true);
+      star(228, 61, 9, "#fff0ad");
+      star(95, 80, 7, "#fff0ad");
+    },
+    steam() {
+      oval(161, 137, 78, 8, "#dfab73");
+      shape("M 106 89 L 85 87 L 85 99 L 109 104 Z M 211 89 L 236 86 L 236 99 L 211 104 Z", "#9aab82");
+      shape("M 101 88 H 220 L 212 122 Q 209 134 195 135 H 127 Q 111 134 108 121 Z", "#a8bd94");
+      shape("M 95 88 Q 103 74 160 73 Q 214 73 226 88 Z", "#e3ecd1");
+      shape("M 150 73 Q 147 64 159 64 Q 171 64 171 73 Z", "#a8bd94");
+      shape("M 122 38 C 111 26 135 24 124 11 M 161 43 C 147 30 172 27 160 11 M 200 37 C 189 26 214 22 202 9", null, 3);
+      star(242, 51, 8, "#fff1b5");
+      shape("M 169 105 Q 166 112 160 112 Q 154 112 151 105", null, 2);
+      oval(141, 102, 2.4, 3, ink);
+      oval(179, 102, 2.4, 3, ink);
+    },
+    dry() {
+      oval(161, 131, 82, 14, "#bd896e");
+      oval(161, 124, 77, 13, "#e9be74", 2.6);
+      shape("M 96 124 Q 159 134 225 124 M 120 120 Q 153 126 195 121", null, 1.5);
+      root(160, 71, .65, "#c66a45", "#aa4e34", false);
+      oval(228, 43, 14, 14, "#f5d576", 2.6);
+      shape("M 228 20 V 15 M 228 66 V 71 M 205 43 H 200 M 251 43 H 256 M 211 26 L 207 22 M 245 60 L 249 64 M 245 26 L 249 22 M 211 60 L 207 64", null, 2);
+      star(90, 69, 7, "#fff1b5");
+    }
+  };
+
+  illustrations[canvas.dataset.art]();
+}
+
+document.querySelectorAll("canvas[data-art]").forEach(illustrate);
+
+document.querySelectorAll(".question").forEach((question) => {
+  const buttons = question.querySelectorAll("button");
+  const feedback = question.querySelector(".feedback");
+
+  question.querySelector(".answers").addEventListener("click", (event) => {
+    const selected = event.target.closest("button");
+    if (!selected) return;
+
+    const answer = selected.textContent;
+    const correct = answer === question.dataset.correct;
+
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === selected));
+      delete button.dataset.state;
+    });
+
+    selected.dataset.state = correct ? "right" : "retry";
+    feedback.textContent = correct
+      ? "맞았어요! " + question.dataset.explanation
+      : "다시 생각해 봐요. " + question.dataset.hint;
+  });
+});
+</script>
+</body>
+</html>
